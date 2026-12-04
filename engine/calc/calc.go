@@ -14,6 +14,7 @@ import (
 	"github.com/ethsmith/eco-rating/engine/calc/objectives"
 	"github.com/ethsmith/eco-rating/engine/calc/openings"
 	"github.com/ethsmith/eco-rating/engine/calc/positioning"
+	"github.com/ethsmith/eco-rating/engine/calc/spacing"
 	"github.com/ethsmith/eco-rating/engine/calc/survival"
 	"github.com/ethsmith/eco-rating/engine/calc/swing"
 	"github.com/ethsmith/eco-rating/engine/calc/trades"
@@ -45,6 +46,7 @@ var All = []Calc{
 	swing.Calc,
 	objectives.Finish, // tier 2
 	extra.Calc,        // tier 2: reads combat, openings and objectives
+	spacing.Calc,      // tier 2: reads positioning's lurker
 }
 
 // Run is r's rows: the round's meta, one player row per member, then every calculator.

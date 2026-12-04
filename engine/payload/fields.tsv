@@ -206,6 +206,8 @@ savedTeammate	number	int	player	row.Trades	round-player=0;bot=0
 saves	number	int	player	row.Survival	
 side	number	int	player	row.ID	
 smokeThrown	number	int	player	row.Utility	
+spacingClose	number	int	player	row.Spacing	
+spacingSamples	number	int	player	row.Spacing	
 steamID	string	string	player	row.ID	
 suppDamage	number	int	player	row.Combat	
 suppRounds	number	int	player	row.Combat	
@@ -219,10 +221,14 @@ threeK	number	int	player	row.Openings
 ticksAlive	number	int	player	row.Survival	
 timeAlivePerRound	number	float64	player	row.Rates	round-player=0;bot=0;side-T=0;side-CT=0
 tr	number	float64	player	row.Rates	round-player=0
+tradeChances	number	int	player	row.Spacing	
+tradeChancesTaken	number	int	player	row.Spacing	
 tradeDenials	number	int	player	row.Trades	round-player=0;bot=0
 tradeKills	number	int	player	row.Trades	round-player=0;bot=0
+tradeSecondsSum	number	float64	player	row.Spacing	
 traded	number	int	player	row.Trades	
 trades	number	int	player	row.Trades	
+tradesTimed	number	int	player	row.Spacing	
 twoK	number	int	player	row.Openings	
 utilDmg	number	int	player	row.Combat	
 utilThrown	number	int	player	row.Rates	round-player=0

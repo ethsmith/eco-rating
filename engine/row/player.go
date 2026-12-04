@@ -21,6 +21,7 @@ type Player struct {
 	Positioning
 	Swing
 	Extra
+	Spacing
 	Rates      // fold only
 	Ratings    // fold only
 	Projection // fold only
@@ -289,4 +290,17 @@ type Extra struct {
 	// average Ts alive in the post-plant.
 	PlantedTRounds  int `json:"plantedTRounds"`
 	PostPlantTAlive int `json:"postPlantTAlive"`
+}
+
+// Spacing is how a player spaces with teammates and trades them (calc/spacing has the rules).
+// spacingClose / spacingSamples is the share of the player's time near an enemy with a teammate
+// close enough to trade; tradeChancesTaken / tradeChances is the share of their trade
+// opportunities they took; tradeSecondsSum / tradesTimed is their average time to trade.
+type Spacing struct {
+	SpacingSamples    int     `json:"spacingSamples"`    // 4 s samples alive near an enemy, with a teammate alive
+	SpacingClose      int     `json:"spacingClose"`      // of them, with a living teammate within 500 units
+	TradeChances      int     `json:"tradeChances"`      // teammate deaths the player was near the killer for
+	TradeChancesTaken int     `json:"tradeChancesTaken"` // of them, the ones the player traded
+	TradesTimed       int     `json:"tradesTimed"`       // every teammate death the player traded (D22)
+	TradeSecondsSum   float64 `json:"tradeSecondsSum"`   // seconds from each of those deaths to the trade kill, summed
 }
